@@ -22,24 +22,35 @@ public class SubscribersPassengers extends Passenger
             }
             else
 
-                // non.
             {
 
-             System.out.println("ّim sorry, car is full");
+     throw new IllegalStateException("Car is full");
 
             }
 
         }
     }
 
-    @Override
-    public void Display()
-    {
-        System.out.println("Name : " + name);
-        System.out.println("ID : "+ id);
-        System.out.println("Price :"+tripCost);
+    
 
+
+    // 
+
+public void Display()
+{
+    System.out.println("Name : " + name);
+    System.out.println("ID : " + id);
+
+    if (reservedCar != null)
+    {
+        System.out.println("Car : " + reservedCar.getCode());
+        System.out.println("Price : " + tripCost);
     }
+    else
+    {
+        System.out.println("No reservation");
+    }
+}
 
     @Override
     public void PrintWelcome()
