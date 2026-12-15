@@ -28,7 +28,7 @@ public class NonSubscribersPassengers  extends Passenger
         }
         else
         {
-            System.out.println("ّim sorry, car is full");
+    throw new IllegalStateException("Car is full");
 
 
         }
@@ -36,14 +36,21 @@ public class NonSubscribersPassengers  extends Passenger
 
     // 
 
-    @Override
-    public void Display() {
+public void Display()
+{
+    System.out.println("Name : " + name);
+    System.out.println("ID : " + id);
 
-        System.out.println("Name : "+name);
-        System.out.println("ID : "+id);
-        System.out.println("Price : "+tripCost);
-
+    if (reservedCar != null)
+    {
+        System.out.println("Car : " + reservedCar.getCode());
+        System.out.println("Price : " + tripCost);
     }
+    else
+    {
+        System.out.println("No reservation");
+    }
+}
 
     @Override
     public void PrintWelcome() {
